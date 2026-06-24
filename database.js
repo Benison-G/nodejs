@@ -14,6 +14,19 @@ async function main() {
     const db = client.db(dbName);
     const collection = db.collection("User");
 
+    const data = {
+      name: "rahul",
+      place: "naikal"
+    }
+
+    const insertResult = await collection.insertOne(data);
+
+    console.log("Inserted results", insertResult);
+
+    const result = await collection.find({}).toArray();
+
+    console.log("Collection data", result);
+
     return "done";
   } finally {
     await client.close();
