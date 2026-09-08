@@ -1,9 +1,11 @@
 const fs = require('fs');
 
 console.log("Start");
+
 setTimeout(() => {
     console.log("1st timeout")
 }, 1000);
+
 fs.readFile("./file.txt", "utf-8", (err, data) => {
     if (err) throw err;
     console.log("File reading complete - " + data)
